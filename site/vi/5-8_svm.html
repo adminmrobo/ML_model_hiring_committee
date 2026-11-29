@@ -466,7 +466,7 @@ pre.code .k{color:#8fb8ff} pre.code .s{color:#f2c46d} pre.code .c{color:#8b97ad}
 <meta name="dcterms.isPartOf" content="Thông báo tuyển dụng 5-0 — Đưa phán đoán vào dữ liệu">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục trang này">
   <div class="wrap">
@@ -1988,8 +1988,8 @@ function renderCost(){const m=getSVC(C_CLS),R=getSVR(C_REG);
   tables(null,null);
   $('cvGo').addEventListener('click',async()=>{if(running)return;running=true;const btn=$('cvGo'),pg=$('cvProg'),bar=pg.querySelector('i');btn.disabled=true;pg.hidden=false;const tot=CS.length*5+CR.length*5;let done=0;const rc={},rr={};
     function folds(F,k){const tr=[],va=[];F.forEach((f,i)=>(f===k?va:tr).push(i));return [tr,va];}
-    for(const c of CS){let s=0;for(let k=0;k<5;k++){const [tr,va]=folds(FOLD_C,k),Xt=tr.map(i=>A[i]),m=SVM.svc(Xt,tr.map(i=>YTR[i]),{C:c,gamma:SVM.gScale(Xt)});s+=ML.acc(va.map(i=>YTR[i]),va.map(i=>m.predict(A[i])));done++;bar.style.width=(done/tot*100)+'%';$('cvInfo').textContent='C phân loại = '+c+', '+(k+1)+'번째 묶음 채점 중…';await wait(0);}rc[c]=s/5;tables(rc,null);}
-    for(const c of CR){let s=0;for(let k=0;k<5;k++){const [tr,va]=folds(FOLD_R,k),Xt=tr.map(i=>A[i]),m=SVM.svr(Xt,tr.map(i=>STR[i]),{C:c,gamma:SVM.gScale(Xt)});s+=r2(va.map(i=>STR[i]),va.map(i=>m.predict(A[i])));done++;bar.style.width=(done/tot*100)+'%';$('cvInfo').textContent='C hồi quy = '+c+', '+(k+1)+'번째 묶음 채점 중…';await wait(0);}rr[c]=s/5;}
+    for(const c of CS){let s=0;for(let k=0;k<5;k++){const [tr,va]=folds(FOLD_C,k),Xt=tr.map(i=>A[i]),m=SVM.svc(Xt,tr.map(i=>YTR[i]),{C:c,gamma:SVM.gScale(Xt)});s+=ML.acc(va.map(i=>YTR[i]),va.map(i=>m.predict(A[i])));done++;bar.style.width=(done/tot*100)+'%';$('cvInfo').textContent='C phân loại = '+c+', '+(k+1)+'Đang chấm lô thứ …';await wait(0);}rc[c]=s/5;tables(rc,null);}
+    for(const c of CR){let s=0;for(let k=0;k<5;k++){const [tr,va]=folds(FOLD_R,k),Xt=tr.map(i=>A[i]),m=SVM.svr(Xt,tr.map(i=>STR[i]),{C:c,gamma:SVM.gScale(Xt)});s+=r2(va.map(i=>STR[i]),va.map(i=>m.predict(A[i])));done++;bar.style.width=(done/tot*100)+'%';$('cvInfo').textContent='C hồi quy = '+c+', '+(k+1)+'Đang chấm lô thứ …';await wait(0);}rr[c]=s/5;}
     const [bc,br]=tables(rc,rr);pg.hidden=true;btn.textContent='Đã hoàn tất kiểm định chéo';
     $('cvInfo').innerHTML='Điều kiện vận hành do kiểm định chéo chọn: <b>C phân loại = '+bc+'</b>, <b>C hồi quy = '+br+'</b> (trùng với kết quả Colab chương A). Cột "Đề thi" màu xám chỉ mở để kiểm tra sau khi đã chọn. Phân loại, nếu chỉ nhìn đề thi thì C = 100 ('+pct(getSVC(100).te)+') trông tốt hơn, nhưng chọn theo đó thì là đưa đề thi vào huấn luyện. Với hồi quy, C = 1 mặc định vẫn dưới ngưỡng cả trong kiểm định chéo lẫn đề thi.';running=false;});})();
 
@@ -2002,7 +2002,7 @@ Interview('iv8',{title:'SVM có đạt cho nghiệp vụ cường độ bê tôn
   fly:'Trên mẫu chưa từng thấy, đường biên có đúng không? Và có dự đoán đúng con số cường độ không?',robo:'Bạn phải học thuộc bao nhiêu vector hỗ trợ? Một lần dự đoán tốn bao nhiêu phép tính kernel?',
   async run(setP){setP(.2);await wait(30);const m=getSVC(C_CLS);setP(.5);await wait(30);const R=getSVR(C_REG);setP(1);await wait(20);
     const bs=baseAcc(),j=judge(m.te,R.R),pass=j.cls&&j.reg,M=ML.confusion(YTE,B.map(m.predict),2);
-    return {result:pass?'pass':'hold',flyAns:'phân loại '+pct(m.te)+' (huấn luyện '+pct(m.tr)+') · R² hồi quy '+fmtR(R.R)+' (MAE '+fmtM(R.M)+'MPa)',roboAns:'Vector hỗ trợ '+m.sv.length+'개 + '+R.sv.length+'개 · 예측 한 번에 커널 '+m.sv.length+'번 · 학습 '+Math.max(1,Math.round(m.ms+R.ms))+'ms',
+    return {result:pass?'pass':'hold',flyAns:'phân loại '+pct(m.te)+' (huấn luyện '+pct(m.tr)+') · R² hồi quy '+fmtR(R.R)+' (MAE '+fmtM(R.M)+'MPa)',roboAns:'Vector hỗ trợ '+m.sv.length+'+ '+R.sv.length+'lá · kernel mỗi lần dự đoán '+m.sv.length+'lần · huấn luyện '+Math.max(1,Math.round(m.ms+R.ms))+'ms',
       flyMood:pass?'arms':'coffee',flyMove:pass?'nod':'shake',roboMood:pass?'wow':'meh',roboMove:pass?'pop':'tilt',asstMood:pass?'spark':'sigh',docMood:pass?'magic':'scale',
       measure:'Đây là kết quả trên đề thi đã niêm phong. Phân loại: SVM <b>'+pct(m.te)+'</b>, Ông Manual '+pct(PASSLINE)+', mốc cơ sở '+pct(bs.acc)+', Manual-C '+M[0][1]+'mẫu. Với hồi quy, SVM <b>R² '+fmtR(R.R)+'</b>(MAE '+fmtM(R.M)+', công thức kinh nghiệm R² '+fmtR(LINE_R2)+'(MAE '+fmtM(LINE_MAE)+'), MAE của đường cơ sở luôn dự đoán trung bình '+fmtM(BASE_MAE)+'.',
       verdict:pass?'Đạt. Xếp vào đội kiêm nhiệm. Có điều kiện: chỉ nhận dữ liệu đã chuẩn hóa, và C, γ được chọn bằng kiểm định chéo trong dữ liệu huấn luyện. Nếu giao hồi quy với cấu hình mặc định thì dưới ngưỡng.':'Giữ lại. Một trong hai môn chưa vượt ngưỡng.',
@@ -2106,7 +2106,7 @@ var CODE={title:'Phỏng vấn SVM — từ lề rộng nhất đến quyết đ
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

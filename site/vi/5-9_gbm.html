@@ -466,7 +466,7 @@ pre.code .k{color:#8fb8ff} pre.code .s{color:#f2c46d} pre.code .c{color:#8b97ad}
 <meta name="dcterms.isPartOf" content="Thông báo tuyển dụng 5-0 — Đưa phán đoán vào dữ liệu">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục trang này">
   <div class="wrap">
@@ -1829,7 +1829,7 @@ comic('comicIntro',[
   function info(){const R2=r2(Y1,Array.from(st.F)),ms=Y1.reduce((s,y,i)=>s+(y-st.F[i])**2,0)/n;let h='Cây <b>'+st.k+'cây</b> · R² huấn luyện <b>'+fmtR(R2)+'</b> · trung bình bình phương phần dư <b>'+ms.toFixed(1)+'</b>. ';
     if(!st.k)h+='Hiện tại cả 324 mẫu đều được dự đoán bằng trung bình '+m0.toFixed(1)+'MPa. R² bằng 0 là lý do. Hãy bấm "Thêm cây" để dựng cây đầu tiên.';
     else{const T_=st.lastT,q=T_.f[0]>=0?'tỷ lệ nước-xi măng ≤ '+T_.t[0].toFixed(3)+'?':'(không có chỗ để chia)';
-      h+=st.k+'Câu hỏi đầu tiên của cây thứ  là "'+q+'", và lá '+T_.f.filter(f=>f<0).length+'개에 잔차 평균을 적었다. 그 값의 '+Math.round(st.lr*100)+'% giá trị đó được cộng vào dự đoán. ';
+      h+=st.k+'Câu hỏi đầu tiên của cây thứ  là "'+q+'", và lá '+T_.f.filter(f=>f<0).length+'lá, ghi trung bình phần dư vào đó. Giá trị đó chiếm '+Math.round(st.lr*100)+'% giá trị đó được cộng vào dự đoán. ';
       h+=st.lr>=1&&st.k>=15?'η = 1.0 tin tuyệt đối vào đáp án của một cây. Đường xanh dao động để bám theo một ít điểm — bắt đầu học thuộc phần ngẫu nhiên của mẫu. Rủi ro này được đo bằng phần kiểm chứng ở chương 04.':
         st.lr<=0.1&&st.k<15?'η = 0.1 bước nhỏ. Cần nhiều cây hơn cho cùng thành tích, nhưng đường đi êm hơn.':
         st.k>=25?'Các cột phần dư đã ngắn đều. Chỉ với tỉ lệ nước–xi măng khó cải thiện thêm. Phần còn lại thuộc về các đặc trưng khác (loại xi măng, phụ gia).':'Trước hết bắt chênh lệch chiều cao giữa bên phải (nhiều nước) và bên trái (ít nước). Câu hỏi làm giảm sai số lớn nhất được chọn trước.';}
@@ -1951,7 +1951,7 @@ function renderEval(){const M=ensureMain(),p=M.teS[NMAIN],R=M.teR2[NMAIN],E=mae(
     ctx.textAlign='center';ctx.fillText('Cường độ thực tế (MPa)',pl+s/2,pt+s+31);vlabel(ctx,'Cường độ dự đoán (MPa)',11,pt+s/2);
     ctx.setLineDash([4,4]);ctx.strokeStyle=C.muted;ctx.beginPath();ctx.moveTo(sx(0),sy(0));ctx.lineTo(sx(m),sy(m));ctx.stroke();ctx.setLineDash([]);
     YTE.forEach((y,i)=>circ(ctx,sx(y),sy(clamp(q[i],0,m)),3.2,rgba(C.blue,.7),null));
-    ctx.fillStyle=C.blue;ctx.font=font(12,700,1);ctx.textAlign='left';ctx.fillText(n+'그루 · R² '+fmtR(M.teR2[n])+' · MAE '+fmtM(mae(YTE,q)),pl+8,pt+16);}
+    ctx.fillStyle=C.blue;ctx.font=font(12,700,1);ctx.textAlign='left';ctx.fillText(n+'cây · R² '+fmtR(M.teR2[n])+' · MAE '+fmtM(mae(YTE,q)),pl+8,pt+16);}
   function drawC(){const W=fit(cc,180),ctx=cc.getContext('2d'),C=cols(),pl=40,pr=10,pt=8,pb=30,gw=W-pl-pr,gh=180-pt-pb,lx=k=>pl+k/NMAIN*gw,ly=v=>pt+(1-clamp(v,0,1))*gh;
     ctx.clearRect(0,0,W,180);axes(ctx,C,pl,pt,gw,gh);[0,100,200,300].forEach(k=>{ctx.textAlign='center';ctx.fillText(k,lx(k),180-14);});ctx.fillText('Số cây',pl+gw/2,180-1);
     [0,0.5,1].forEach(v=>{ctx.textAlign='right';ctx.fillText(v,pl-5,ly(v)+4);});
@@ -1960,7 +1960,7 @@ function renderEval(){const M=ensureMain(),p=M.teS[NMAIN],R=M.teR2[NMAIN],E=mae(
     [10,100,300].forEach(k=>{if(k<=n)circ(ctx,lx(k),ly(M.teR2[k]),4,C.blue,C.panel,1.5);});circ(ctx,lx(n),ly(M.teR2[n]),5,C.stamp,null);}
   function info(){const first=M.teR2.findIndex(v=>v>LINE_R2);
     $('rpInfo').innerHTML='Cây <b>'+n+'cây</b>: R² kiểm tra <b>'+fmtR(M.teR2[n])+'</b> (10 cây '+fmtR(M.teR2[10])+' → 100 cây '+fmtR(M.teR2[100])+' → 300 cây '+fmtR(M.teR2[300])+'). '+
-      (n<first?'Vẫn dưới ngưỡng đạt. Khi ít cây, dự đoán bị kéo về phía trung bình nên các điểm dẹt theo chiều ngang. Với η = 0.1 mỗi cây chỉ lấp khoảng 10% sai số còn lại.':n<100?first+'그루에서 합격선을 넘었다. 점들이 대각선 쪽으로 펴지는 중이다.':'Các điểm đã tụ trên đường chéo. Sau 100 cây mức tăng nhỏ dần. Dáng giống biểu đồ kiểm chứng ở chương 04.')+' Phần đầu cao nhất (từ 70MPa trở lên) vẫn dự đoán thấp hơn một chút. Đáp án của cây là các bậc trong dữ liệu huấn luyện nên không vượt được đầu mút.';}
+      (n<first?'Vẫn dưới ngưỡng đạt. Khi ít cây, dự đoán bị kéo về phía trung bình nên các điểm dẹt theo chiều ngang. Với η = 0.1 mỗi cây chỉ lấp khoảng 10% sai số còn lại.':n<100?first+'cây thì vượt ngưỡng đạt. Các điểm đang dàn ra dọc theo đường chéo.':'Các điểm đã tụ trên đường chéo. Sau 100 cây mức tăng nhỏ dần. Dáng giống biểu đồ kiểm chứng ở chương 04.')+' Phần đầu cao nhất (từ 70MPa trở lên) vẫn dự đoán thấp hơn một chút. Đáp án của cây là các bậc trong dữ liệu huấn luyện nên không vượt được đầu mút.';}
   function set(k){n=clamp(k,1,NMAIN);$('rpN').value=n;$('rpNO').textContent=n;drawS();drawC();info();}
   $('rpN').addEventListener('input',e=>set(+e.target.value));
   document.querySelectorAll('[data-rp]').forEach(b=>b.addEventListener('click',()=>set(+b.getAttribute('data-rp'))));
@@ -1970,7 +1970,7 @@ function renderEval(){const M=ensureMain(),p=M.teS[NMAIN],R=M.teR2[NMAIN],E=mae(
   const K=ensureCls(),Mc=ML.confusion(PTE,K.pred,2);
   $('cmB').innerHTML=cmGrid(Mc,PNAME,k=>k?cols().blue:cols().muted);
   $('clsStat').innerHTML=statGrid([[pct(K.acc[NMAIN]),'Độ chính xác kiểm tra (300 cây)','a'],[pct(K.trAcc),'Độ chính xác huấn luyện'],[pct(PASSLINE),'Ngưỡng đạt phân loại · ông Thủ công','m'],[pct(BASE_ACC),'Đường cơ sở · luôn không đạt']],2)+
-    '<p class="foot">Từ 10 → 100 → 300 cây: '+pct(K.acc[10])+' → '+pct(K.acc[100])+' → '+pct(K.acc[300])+'. Mẫu cường độ thiếu nhưng được "đạt" '+Mc[0][1]+'건, 합격인데 "불합격" '+Mc[1][0]+'건. 훈련 정확도가 거의 100%인 것은 외운 몫이다. 성적은 시험 정확도로 본다.</p>';
+    '<p class="foot">Từ 10 → 100 → 300 cây: '+pct(K.acc[10])+' → '+pct(K.acc[100])+' → '+pct(K.acc[300])+'. Mẫu cường độ thiếu nhưng được "đạt" '+Mc[0][1]+'mẫu, đạt nhưng báo "không đạt" '+Mc[1][0]+'mẫu. Độ chính xác huấn luyện gần 100% là phần đã ghi nhớ. Thành tích được đánh giá bằng độ chính xác kiểm tra.</p>';
   /* 분류의 속: 로그 오즈 */
   const sel=$('loPick'),lc=$('loCv');
   TE.forEach((r,i)=>{const pf=GB.sig(K.teZ[NMAIN][i]);sel.add(new Option('Thi #'+(r.i+1)+' · tuổi '+r.age+'ngày · thực tế '+r.strength.toFixed(1)+'MPa('+PNAME[r.pass]+') · xác suất cuối '+pf.toFixed(2),i));});
@@ -1984,7 +1984,7 @@ function renderEval(){const M=ensureMain(),p=M.teS[NMAIN],R=M.teR2[NMAIN],E=mae(
     circ(ctx,lx(0),ly(zs[0]),4,C.text,null);circ(ctx,lx(NMAIN),ly(zs[NMAIN]),5,zs[NMAIN]>0?C.blue:C.stamp,C.panel,1.5);
     const r=TE[i],cross=zs.findIndex(z=>(z>0)!==(zs[NMAIN]>0)),last=zs.length-1-[...zs].reverse().findIndex(z=>(z>0)!==(zs[NMAIN]>0));
     $('loInfo').innerHTML='Giá trị khởi đầu F₀ = log(tỉ lệ đạt ÷ tỉ lệ không đạt) = <b>'+fx(K.init[0],3)+'</b> (xác suất '+GB.sig(K.init[0]).toFixed(3)+'). Mỗi cây cộng giá trị lá của cây hồi quy × 0.1. Sau 300 cây F = <b>'+fx(zs[NMAIN],2)+'</b> → sigmoid → xác suất đạt <b>'+GB.sig(zs[NMAIN]).toFixed(3)+'</b> → <b>'+PNAME[zs[NMAIN]>0?1:0]+'</b>. Thực tế là '+r.strength.toFixed(1)+'MPa('+PNAME[r.pass]+')'+((zs[NMAIN]>0?1:0)===r.pass?', đoán đúng.':', đoán sai.')+
-      (cross>=0&&last<NMAIN?' Mẫu vượt ngưỡng 0.5 lần cuối là '+(last+1)+'그루째다.':'')+' Hồi quy logistic 5-4 tạo log-odds bằng đường thẳng (trọng số × đặc trưng), còn GBM xếp bậc cây để tạo ra.';}
+      (cross>=0&&last<NMAIN?' Mẫu vượt ngưỡng 0.5 lần cuối là '+(last+1)+'cây.':'')+' Hồi quy logistic 5-4 tạo log-odds bằng đường thẳng (trọng số × đặc trưng), còn GBM xếp bậc cây để tạo ra.';}
   sel.addEventListener('change',drawL);drawL();onRedraw(drawL);
   /* 특징 중요도 */
   const ord=FEAT.map((f,j)=>[M.imp[j],j]).sort((a,b)=>b[0]-a[0]);
@@ -1999,7 +1999,7 @@ Interview('iv9',{title:'GBM có đạt dự đoán cường độ bê tông (h�
   fly:'Trên 258 mẫu chưa thấy có đúng không? Số cây dừng có chọn mà không nhìn kiểm tra đúng không?',robo:'300 cây thì phải thuộc bao nhiêu con số? Dựng mất bao lâu?',
   async run(setP){setP(.2);await wait(30);const M=ensureMain();setP(.6);await wait(30);const K=ensureCls();setP(1);
     const R=M.teR2[NMAIN],E=mae(YTE,M.teS[NMAIN]),a=K.acc[NMAIN],pass=R>LINE_R2&&R>BASE_R2&&a>PASSLINE&&a>BASE_ACC;
-    return {result:pass?'pass':'hold',flyAns:'R² hồi quy '+fmtR(R)+' · MAE '+fmtM(E)+'MPa · phân loại '+pct(a)+' · số cây chọn trong phần kiểm chứng của huấn luyện',roboAns:'Rừng hồi quy 300 cây · con số phải thuộc '+M.nums.all.toLocaleString()+'개 · 학습 '+Math.round(M.ms)+'ms (trình duyệt này) · mỗi dự đoán tối đa 900 câu hỏi',
+    return {result:pass?'pass':'hold',flyAns:'R² hồi quy '+fmtR(R)+' · MAE '+fmtM(E)+'MPa · phân loại '+pct(a)+' · số cây chọn trong phần kiểm chứng của huấn luyện',roboAns:'Rừng hồi quy 300 cây · con số phải thuộc '+M.nums.all.toLocaleString()+'lá · học '+Math.round(M.ms)+'ms (trình duyệt này) · mỗi dự đoán tối đa 900 câu hỏi',
       flyMood:pass?'type':'coffee',flyMove:pass?'nod':'shake',roboMood:pass?'wow':'cry',roboMove:pass?'jump':'shake',asstMood:pass?'spark':'sigh',docMood:pass?'verdict':'scale',
       measure:'Kết quả trên bộ kiểm tra niêm phong. Hồi quy <b>R² '+fmtR(R)+'</b>(MAE '+fmtM(E)+'MPa) vượt ngưỡng '+fmtR(LINE_R2)+'thấp hơn '+fx(R-LINE_R2,3)+' cao hơn, phân loại <b>'+pct(a)+'</b> so với ngưỡng đạt '+pct(PASSLINE)+'thấp hơn '+fx((a-PASSLINE)*100,1)+'%p cao hơn. Đây là ứng viên có R² hồi quy cao nhất đến giờ (kiểm tra giữa kỳ chương 06).',
       verdict:pass?'Đạt. Bố trí vào đội kiêm nhiệm. Có hai điều kiện: số cây và tốc độ học luôn chọn lại bằng kiểm chứng; khi dữ liệu tăng nhiều, chuyển sang cài đặt nhanh như HistGradientBoosting.':'Giữ lại. Chưa vượt một ngưỡng.',
@@ -2009,7 +2009,7 @@ Interview('iv9',{title:'GBM có đạt dự đoán cường độ bê tông (h�
    {label:'Nếu dừng ở 10 cây',async run(box){const M=ensureMain(),K=ensureCls(),R=M.teR2[10],a=K.acc[10];
      box.innerHTML=statGrid([['R² '+fmtR(R),'R² kiểm tra (MAE '+fmtM(mae(YTE,M.teS[10]))+')','a'],['R² '+fmtR(LINE_R2),'Vạch đạt hồi quy','m'],[pct(a),'Độ chính xác phân loại','a'],[pct(PASSLINE),'Ngưỡng đạt phân loại','m']],4)+'<p class="foot">Cùng một ứng viên nhưng dừng thêm cây quá sớm. Phân loại vượt ngưỡng đạt, hồi quy dưới ngưỡng. Phán quyết: '+(R>LINE_R2&&a>PASSLINE?/*i18n:verdict*/'Đỗ':'<b>giữ lại</b>')+'. Với η = 0.1, mỗi cây chỉ lấp khoảng 10% sai số còn lại, nên khi ít cây dự đoán vẫn bị kéo về trung bình (thiếu khớp). Tốc độ học và số cây là một cặp.</p>';}},
    {label:'Tốc độ học 1.0 (nếu tin tuyệt đối vào một cây)',async run(box){const t0=performance.now();let trR=0;const M=GB.fit(A,YTR,{n:NMAIN,lr:1,depth:3,onStage:(t,F)=>{if(t===NMAIN)trR=r2(YTR,F[0]);}}),p=B.map(x=>GB.raw(M,x)[0]),R=r2(YTE,p),R1=VAL.run(1);
-     box.innerHTML=statGrid([['R² '+fmtR(R),'R² kiểm tra (300 cây, η 1.0)','a'],['R² '+fmtR(trR),'R² huấn luyện'],['R² '+fmtR(MAIN.teR2[NMAIN]),'η 0.1 (điều kiện chính)','s']],3)+'<p class="foot">R² huấn luyện gần 1 nhưng R² kiểm tra thấp hơn điều kiện chính '+fx(MAIN.teR2[NMAIN]-R,3)+' thấp hơn. Vì vượt ngưỡng nên phán quyết là '+(R>LINE_R2?/*i18n:verdict*/'Đỗ':'Giữ lại')+', nhưng phần học thuộc phần ngẫu nhiên của mẫu lớn. Ở đường kiểm chứng chương 04, η = 1.0 đạt đỉnh tại '+R1.best+'그루에서 최고('+fmtR(R1.mx)+') rồi không lên thêm. Học '+Math.round(performance.now()-t0)+'ms.</p>';}},
+     box.innerHTML=statGrid([['R² '+fmtR(R),'R² kiểm tra (300 cây, η 1.0)','a'],['R² '+fmtR(trR),'R² huấn luyện'],['R² '+fmtR(MAIN.teR2[NMAIN]),'η 0.1 (điều kiện chính)','s']],3)+'<p class="foot">R² huấn luyện gần 1 nhưng R² kiểm tra thấp hơn điều kiện chính '+fx(MAIN.teR2[NMAIN]-R,3)+' thấp hơn. Vì vượt ngưỡng nên phán quyết là '+(R>LINE_R2?/*i18n:verdict*/'Đỗ':'Giữ lại')+', nhưng phần học thuộc phần ngẫu nhiên của mẫu lớn. Ở đường kiểm chứng chương 04, η = 1.0 đạt đỉnh tại '+R1.best+'cây đạt mức cao nhất ('+fmtR(R1.mx)+') rồi không lên thêm. Học '+Math.round(performance.now()-t0)+'ms.</p>';}},
    {label:'Phân loại 3 cấp (cây riêng cho mỗi cấp mỗi bước)',async run(box){const G=ensureG3(),P=B.map(x=>GB.predict(G,x)),M3=ML.confusion(GTE,P,3);
      box.innerHTML='<div class="tw">'+cmGrid(M3,GRADES,k=>GRADECOL[k])+'</div>'+statGrid([[pct(G.acc),'Độ chính xác kiểm tra (100 bước × 3 cây)','a'],[pct(BASE3),'Đường cơ sở · luôn cường độ trung bình']],2)+'<p class="foot">Với mỗi cấp, thêm riêng "log-odds của cấp này" rồi dùng softmax để ra xác suất. Mỗi bước có ba cây nên 100 bước là 300 cây. Phần lớn sai là trường hợp cường độ cao bị đoán là trung bình, và thấp bị đoán là trung bình, gần ranh giới cấp (25·45MPa).</p>';}}]});
 
@@ -2089,7 +2089,7 @@ var GL=[
  ['Đánh giá','Mốc cơ sở','Điểm có thể đạt mà không cần học. Hồi quy luôn là trung bình huấn luyện, phân loại luôn là nhãn phổ biến nhất.'],
  ['Đánh giá','Ngưỡng đạt','Ngưỡng mà ứng viên phải vượt qua. Hồi quy là R² 0.735 của công thức kinh nghiệm trong sổ tay, phân loại là độ chính xác 76.7% của anh Manual 5-0.']];
 var ANALOGY=[
- ['Học phần dư','Người học kế tiếp nhận sổ ghi những câu người trước làm sai và chỉ ôn lại các câu đó',2,'소뇌의 오차 기반 운동 학습: 동작이 빗나가면 오르기 섬유가 오차 신호를 보내 다음 동작을 조금 고친다는 이론(Marr, 1969 등)','Tiểu não sửa lại synapse trong cùng một mạch. GBM xếp thêm những gì đã sửa thành cây mới và giữ nguyên cây cũ. Cũng không có bằng chứng rằng tín hiệu sai số đúng bằng số "thực tế − dự đoán".'],
+ ['Học phần dư','Người học kế tiếp nhận sổ ghi những câu người trước làm sai và chỉ ôn lại các câu đó',2,'Học vận động dựa trên sai số của tiểu não: khi động tác lệch, sợi leo gửi tín hiệu sai số và lần sau điều chỉnh động tác đôi chút (Marr, 1969 và các nghiên cứu khác)','Tiểu não sửa lại synapse trong cùng một mạch. GBM xếp thêm những gì đã sửa thành cây mới và giữ nguyên cây cũ. Cũng không có bằng chứng rằng tín hiệu sai số đúng bằng số "thực tế − dự đoán".'],
  ['Học phần dư (ruồi giấm)','Người mới nhận tín hiệu "tệ hơn dự kiến" rồi sửa phán đoán',2,'Trong thể nấm ruồi giấm, neuron dopamine gửi tín hiệu thưởng và phạt để thay đổi synapse giữa tế bào Kenyon và neuron đầu ra: học liên kết (Aso và cộng sự, 2014)','Việc tín hiệu dopamine của ruồi giấm biểu diễn "sai số dự đoán" chính xác đến đâu vẫn đang được nghiên cứu. Thể nấm là mạch nối mùi với kết quả, không phải cấu trúc thêm cây.'],
  ['Tốc độ học','Không đổi cả quy tắc chỉ vì sai một lần, mà chỉ sửa chút ít một cách thận trọng như người kỳ cựu',2,'Nghiên cứu hành vi và hình ảnh cho thấy người học nhanh khi môi trường thay đổi thường xuyên và chậm khi ổn định (Behrens và cộng sự, 2007)','Tốc độ học của não thay đổi liên tục theo hoàn cảnh. η của GBM là giá trị cố định do người đặt.'],
  ['Cộng phần dư vào log-odds (phân loại)','Hội đồng chấm điểm cộng điểm từng hạng mục và khi vượt ngưỡng thì đóng dấu đỗ',2,'Mô hình tích lũy bằng chứng: hoạt động neuron tích lũy bằng chứng đến khi chạm ngưỡng thì quyết định (Gold & Shadlen, 2007)','Tích lũy bằng chứng trong não cộng tín hiệu lẫn nhiễu theo thời gian. GBM là phép tính cố định cộng đáp án của 300 cây đã định một lần.'],
@@ -2128,7 +2128,7 @@ var CODE={title:'Phỏng vấn GBM — từ chuyền sổ ghi lỗi đến phán
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

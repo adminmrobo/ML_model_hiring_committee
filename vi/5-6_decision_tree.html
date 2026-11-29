@@ -466,7 +466,7 @@ pre.code .k{color:#8fb8ff} pre.code .s{color:#f2c46d} pre.code .c{color:#8b97ad}
 <meta name="dcterms.isPartOf" content="Thông báo tuyển dụng 5-0 — Đưa phán đoán vào dữ liệu">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục trang này">
   <div class="wrap">
@@ -1982,8 +1982,8 @@ function renderEval(){const C=cols(),mc=mainCls(),mr=mainReg(),m3=main3();
       ctx.fillStyle=col;ctx.font=font(12,700);ctx.textAlign='right';ctx.fillText(lab,lx(DS.length-1)-8,ly(DV[DS.length-1][key])+(key.endsWith('tr')?-8:16));});
     ctx.strokeStyle=C.stamp;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(lx(dst.k),pt);ctx.lineTo(lx(dst.k),pt+gh);ctx.stroke();}
   function dpInfo(){const v=DV[dst.k],dn=v.d==null?'lớn hết cỡ':'Độ sâu '+v.d,cp=v.cte>PASSLINE&&v.cte>BASE_ACC,rp=v.rte>LINE_R2&&v.rte>BASE_R2;
-    $('dpInfo').innerHTML='<b>'+dn+'</b> · phân loại: lá '+v.cl+'개, 훈련 '+pct(v.ctr)+' · kiểm tra <b>'+pct(v.cte)+'</b> → '+(cp?'<b style="color:var(--ok)">Vượt ngưỡng đạt</b>':'<b style="color:var(--stamp)">Dưới ngưỡng đạt</b>')+
-      ' · hồi quy: lá '+v.rl+'개, 훈련 R² '+fmtR(v.rtr)+' · R² kiểm tra <b>'+fmtR(v.rte)+'</b> → '+(rp?'<b style="color:var(--ok)">Vượt ngưỡng đạt</b>':'<b style="color:var(--stamp)">Dưới ngưỡng đạt</b>')+'.<br>'+
+    $('dpInfo').innerHTML='<b>'+dn+'</b> · phân loại: lá '+v.cl+'lá, huấn luyện '+pct(v.ctr)+' · kiểm tra <b>'+pct(v.cte)+'</b> → '+(cp?'<b style="color:var(--ok)">Vượt ngưỡng đạt</b>':'<b style="color:var(--stamp)">Dưới ngưỡng đạt</b>')+
+      ' · hồi quy: lá '+v.rl+'lá, R² huấn luyện '+fmtR(v.rtr)+' · R² kiểm tra <b>'+fmtR(v.rte)+'</b> → '+(rp?'<b style="color:var(--ok)">Vượt ngưỡng đạt</b>':'<b style="color:var(--stamp)">Dưới ngưỡng đạt</b>')+'.<br>'+
       (v.d===1?'Đây là cây chỉ có một câu hỏi ("tuổi ≤ 42 ngày?"). Phân loại chỉ đạt '+pct(v.cte)+' — kém ông Mai một chút.':v.d===2?'ba câu hỏi, cùng kích cỡ với bảng tiêu chuẩn của ông Mai. Phân loại '+pct(v.cte)+'nhưng vẫn kém ông Mai ('+pct(PASSLINE)+').':v.d===3?'bảy câu hỏi. Kích cỡ mà con người còn đọc được, và phân loại đã vượt ông Mai (chương 06 "chuyển thành sổ tay công việc").':v.d===4?'Phân loại vượt thoải mái nhưng hồi quy chỉ đạt R² '+fmtR(v.rte)+'nên tạm hoãn. Muốn đoán cường độ bằng số thì cần nhiều ô (lá) hơn hẳn.':v.d===5?'Hồi quy đã sát ngưỡng đạt nhưng vẫn ở dưới.':v.d===6?'Hồi quy cũng đã vượt ngưỡng đạt. Khoảng cách giữa huấn luyện và kiểm tra bắt đầu mở rộng.':v.d==null?'Đây là thiết lập mặc định. Điểm huấn luyện gần 1 (đáp án đã thuộc lòng), điểm kiểm tra không khác nhiều từ độ sâu 8–10. Dù vậy cả hai ngưỡng đều được vượt. Kết quả phỏng vấn được đánh giá bằng cây này.':'Càng sâu, điểm huấn luyện càng tiến về 1 còn điểm kiểm tra tăng ít dần. Khoảng cách giữa hai đường là phần đã thuộc lòng.');}
   $('dpChoice').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('dpChoice').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dst.k=+b.getAttribute('data-v');drawDp();dpInfo();});
   seg('#dpTask button',v=>{dst.task=v;drawDp();});drawDp();dpInfo();onRedraw(drawDp);
@@ -1998,7 +1998,7 @@ function renderEval(){const C=cols(),mc=mainCls(),mr=mainReg(),m3=main3();
       '<tr><td>Phân loại (độ chính xác)</td><td>'+p.c.l+'</td><td>'+p.c.d+'</td><td>'+pct(p.c.tr)+'</td><td><b>'+pct(p.c.te)+'</b></td><td>'+(cp?'<b style="color:var(--ok)">Vượt ngưỡng đạt</b>':'<b style="color:var(--stamp)">dưới</b>')+'</td></tr>'+
       '<tr><td>Hồi quy (R²)</td><td>'+p.r.l+'</td><td>'+p.r.d+'</td><td>'+fmtR(p.r.tr)+'</td><td><b>'+fmtR(p.r.te)+'</b></td><td>'+(rp?'<b style="color:var(--ok)">Vượt ngưỡng đạt</b>':'<b style="color:var(--stamp)">dưới</b>')+'</td></tr></tbody>';
     $('prInfo').innerHTML=(kind==='leaf'?'<b>min_samples_leaf = '+PV.leaf[k]+'</b>: giữ cho mỗi lá vẫn còn nhiều mẻ. '+PV.leaf[k]+'mẫu còn lại trong mỗi lá. ':'<b>ccp_alpha</b> phân loại '+PV.ccp[k][0]+' · hồi quy '+PV.ccp[k][1]+'(thang MSE nên số lớn): cắt trước các nhánh mà "giảm bất thuần khi thêm một lá nhỏ hơn alpha" trong cây lớn hết cỡ. ')+
-      (k===0?'Giống thiết lập mặc định không cắt tỉa. Điểm huấn luyện gần 1.':'Số lá giảm từ '+mc.leaves+'·'+mr.leaves+'개에서 '+p.c.l+'·'+p.r.l+'. Điểm huấn luyện giảm (ít thuộc lòng hơn), điểm kiểm tra '+(p.c.te>=accT(mc,B,PTE)-0.03?'Phân loại không giảm nhiều':'giảm dần')+'. '+(k>=4?'Nếu cắt quá mạnh, hồi quy sẽ rơi xuống dưới ngưỡng đạt trước. Để dự đoán con số cường độ cần nhiều ô.':'Mục đích của cắt tỉa là làm một cây nhỏ hơn và dễ đọc hơn mà vẫn làm việc tương tự.'));}
+      (k===0?'Giống thiết lập mặc định không cắt tỉa. Điểm huấn luyện gần 1.':'Số lá giảm từ '+mc.leaves+'·'+mr.leaves+'lá xuống '+p.c.l+'·'+p.r.l+'. Điểm huấn luyện giảm (ít thuộc lòng hơn), điểm kiểm tra '+(p.c.te>=accT(mc,B,PTE)-0.03?'Phân loại không giảm nhiều':'giảm dần')+'. '+(k>=4?'Nếu cắt quá mạnh, hồi quy sẽ rơi xuống dưới ngưỡng đạt trước. Để dự đoán con số cường độ cần nhiều ô.':'Mục đích của cắt tỉa là làm một cây nhỏ hơn và dễ đọc hơn mà vẫn làm việc tương tự.'));}
   seg('#prKind button',()=>{$('prVal').value=0;prRun();});$('prVal').addEventListener('input',prRun);prRun();
   /* 06 작업 표준서로 번역 */
   const LN=FEAT.map(f=>({cement:'Xi măng',slag:'Xỉ',fly_ash:'Tro bay',water:'Nước',superplasticizer:'Phụ gia',coarse_agg:'Cốt liệu thô',fine_agg:'Cốt liệu mịn',age:'Tuổi'})[f]);
@@ -2031,9 +2031,9 @@ Interview('iv6',{title:'Cây quyết định có đạt cả hai bài toán phâ
   async run(setP){setP(.2);await wait(30);const mc=mainCls();setP(.55);await wait(30);const mr=mainReg();setP(.9);await wait(20);
     const pc=B.map(x=>TREE.predict(mc,x)),acc=ML.acc(PTE,pc),atr=accT(mc,A,PTR),pr=B.map(x=>TREE.predict(mr,x)),R=r2(YTE,pr),M=mae(YTE,pr),Rtr=r2T(mr,A,YTR);setP(1);
     const cp=acc>PASSLINE&&acc>BASE_ACC,rp=R>LINE_R2&&R>BASE_R2,pass=cp&&rp;
-    return {result:pass?'pass':'hold',flyAns:'Phân loại kiểm tra '+pct(acc)+' (huấn luyện '+pct(atr)+') · hồi quy R² kiểm tra '+fmtR(R)+' (huấn luyện '+fmtR(Rtr)+')',roboAns:'Lá '+mc.leaves+' + '+mr.leaves+'개 · 학습 '+Math.max(1,Math.round(MAIN.cms+MAIN.rms))+'ms (trình duyệt)',
+    return {result:pass?'pass':'hold',flyAns:'Phân loại kiểm tra '+pct(acc)+' (huấn luyện '+pct(atr)+') · hồi quy R² kiểm tra '+fmtR(R)+' (huấn luyện '+fmtR(Rtr)+')',roboAns:'Lá '+mc.leaves+' + '+mr.leaves+'lá · học '+Math.max(1,Math.round(MAIN.cms+MAIN.rms))+'ms (trình duyệt)',
       flyMood:pass?'arms':'coffee',flyMove:pass?'nod':'shake',roboMood:pass?'wow':'meh',roboMove:pass?'jump':'tilt',asstMood:pass?'spark':'sigh',docMood:pass?'magic':'scale',
-      measure:'Đây là kết quả trên tập kiểm tra được niêm phong. Phân loại là cây quyết định <b>'+pct(acc)+'</b>, Ông Manual '+pct(PASSLINE)+', mốc cơ sở '+pct(BASE_ACC)+'. Hồi quy có <b>R² '+fmtR(R)+'</b>(MAE '+fmtM(M)+'MPa), 경험식 R² '+fmtR(LINE_R2)+'(MAE '+fmtM(LINE_MAE)+'), mốc cơ sở MAE '+fmtM(BASE_MAE)+'. Khoảng cách huấn luyện và kiểm tra của phân loại là '+fx((atr-acc)*100,1)+'%p, 회귀 R² '+fx(Rtr-R,3)+'.',
+      measure:'Đây là kết quả trên tập kiểm tra được niêm phong. Phân loại là cây quyết định <b>'+pct(acc)+'</b>, Ông Manual '+pct(PASSLINE)+', mốc cơ sở '+pct(BASE_ACC)+'. Hồi quy có <b>R² '+fmtR(R)+'</b>(MAE '+fmtM(M)+'MPa), R² công thức kinh nghiệm '+fmtR(LINE_R2)+'(MAE '+fmtM(LINE_MAE)+'), mốc cơ sở MAE '+fmtM(BASE_MAE)+'. Khoảng cách huấn luyện và kiểm tra của phân loại là '+fx((atr-acc)*100,1)+'điểm %, R² hồi quy '+fx(Rtr-R,3)+'.',
       verdict:pass?'Đạt. Đưa vào đội kiêm nhiệm để phụ trách cả phân loại và hồi quy. Có hai điều kiện: cây lớn hết cỡ thuộc lòng mẻ huấn luyện nên khi đưa ra hiện trường phải chọn độ cắt tỉa bằng kiểm định chéo, và đặt kèm bản luật độ sâu 3 để giải thích.':(cp?'Giữ lại. Phân loại đã vượt nhưng hồi quy dưới ngưỡng đạt.':'Giữ lại. Chưa vượt ngưỡng đạt.'),
       key:'Trình tự dữ liệu vẽ ra — phân loại '+pct(PASSLINE)+' → '+pct(acc)+' · R² hồi quy '+fmtR(LINE_R2)+' → '+fmtR(R),
       render(box){box.innerHTML='<div class="bars">'+barRows([['Cây quyết định · phân loại',acc,'var(--blue)',pct(acc)],['Ông Manual (5-0)',PASSLINE,'var(--c-man)',pct(PASSLINE)],['Mốc cơ sở (luôn không đạt)',BASE_ACC,'var(--muted)',pct(BASE_ACC)]],1)+'</div>'+
@@ -2132,7 +2132,7 @@ var CODE={title:'Phỏng vấn cây quyết định — từ một câu hỏi đ
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

@@ -466,7 +466,7 @@ pre.code .k{color:#8fb8ff} pre.code .s{color:#f2c46d} pre.code .c{color:#8b97ad}
 <meta name="dcterms.isPartOf" content="Thông báo tuyển dụng 5-0 — Đưa phán đoán vào dữ liệu">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục trang này">
   <div class="wrap">
@@ -1990,7 +1990,7 @@ Interview('iv10',{title:'K-Means có đạt yêu cầu khi phân cụm chữ s�
   fly:'Khi gom nhóm có dùng đáp án chút nào không? Lần mở phong bì này có thật là lần đầu không? Và k = 10 ai quyết định?',robo:'Phải nhớ bao nhiêu con số? Cần gắn bao nhiêu nhãn?',
   async run(setP){setP(.2);await wait(30);const M=ensureMain();setP(.5);await wait(30);const A=ariOf(M),B=ensureBases(),Bz=bizOf(M);setP(1);
     const pass=A>CLU_LINE&&A>B.rand;
-    return {result:pass?'pass':'hold',flyAns:'ARI '+fmt3(A)+' · NMI '+fmt3(M.nmi)+' · học, chọn lần khởi đầu và chọn k đều không dùng đáp án · phong bì chỉ được mở lần đầu ở chương 05 · k = 10 là hiểu biết nghiệp vụ (do người quyết định)',roboAns:'640 số cần nhớ (10 tâm × 64 ô) · lặp '+M.iters+'번 · 학습 '+Math.round(M.ms)+'ms (Bắt đầu lần 1, trình duyệt này) · Gắn nhãn 10 tấm → '+pct(Bz.acc),
+    return {result:pass?'pass':'hold',flyAns:'ARI '+fmt3(A)+' · NMI '+fmt3(M.nmi)+' · học, chọn lần khởi đầu và chọn k đều không dùng đáp án · phong bì chỉ được mở lần đầu ở chương 05 · k = 10 là hiểu biết nghiệp vụ (do người quyết định)',roboAns:'640 số cần nhớ (10 tâm × 64 ô) · lặp '+M.iters+'lần · huấn luyện '+Math.round(M.ms)+'ms (Bắt đầu lần 1, trình duyệt này) · Gắn nhãn 10 tấm → '+pct(Bz.acc),
       flyMood:pass?'arms':'coffee',flyMove:pass?'nod':'shake',roboMood:pass?'count':'meh',roboMove:pass?'bob':'tilt',asstMood:pass?'spark':'sigh',docMood:pass?'judge':'scale',
       measure:'Đây là kết quả khi mở phong bì chấm điểm. ARI của K-Means là <b>'+fmt3(A)+'</b>, vượt ngưỡng đạt '+fmt3(CLU_LINE)+'thấp hơn '+fx(A-CLU_LINE,3)+' nhiều. So với nhóm ngẫu nhiên ('+fmt3(B.rand)+') không thể so sánh được. Xét về công việc, nếu chỉ dán nhãn tên lên 10 ảnh đại diện trong số 1.797 ảnh, thì có thể phân loại đúng <b>'+pct(Bz.acc)+'</b>. Nhóm bị gộp lẫn số 1 và số 8 là điểm trừ lớn nhất.',
       verdict:pass?'Đạt. Chuyển sang nhóm phân cụm. Có ba điều kiện: số nhóm k do người đặt, khởi tạo luôn phải chạy nhiều lần, và đại diện của mỗi nhóm phải được người kiểm tra.':'Giữ lại. Chưa vượt ngưỡng đạt.',
@@ -2102,7 +2102,7 @@ var CODE={title:'Phỏng vấn K-Means — phân cụm không có đáp án, cu�
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

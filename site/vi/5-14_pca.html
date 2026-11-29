@@ -466,7 +466,7 @@ pre.code .k{color:#8fb8ff} pre.code .s{color:#f2c46d} pre.code .c{color:#8b97ad}
 <meta name="dcterms.isPartOf" content="Thông báo tuyển dụng 5-0 — Đưa phán đoán vào dữ liệu">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục trang này">
   <div class="wrap">
@@ -1970,7 +1970,7 @@ const BIZ=(function(){let seed=3,res=null,r10=null;const cv=$('bizCv');
     if(!r10){const Z10=PCAE.transform(ensureP(),X,10),M=PCAE.kmeans(Z10,10,{nInit:10,seed:1});r10={acc:PCAE.repLabel(Z10,Y,M).acc,ari:PCAE.ari(Y,Array.from(M.labels))};}
     $('bizStat').innerHTML=statGrid([[pct(res.acc),'Đặt tên bằng 10 ảnh đại diện trên bản đồ 2D','a'],[pct(res.pur),'Nếu đa số trong mỗi nhóm đặt tên (tối đa)'],[pct(r10.acc),'Trên 10 thành phần PCA (không phải bản đồ)','s'],[pct(PRE.pre.kmRepRaw),'Trên 64 ô gốc (Python)']],4);
     $('bizInfo').innerHTML='Con người chỉ gắn tên cho <b>10 chữ</b>. Nếu lan tên đó sang 1.797 ảnh cùng nhóm trên bản đồ thì <b>'+pct(res.acc)+'</b> đúng. ARI của nhóm '+fx(res.ari,3)+'. '+(dup.length?'Có nhóm mà ảnh đại diện nhận cùng một tên ('+[...new Set(dup)].join(', ')+'). Còn số không nhóm nào nhận được tên ('+miss.join(', ')+') sẽ luôn sai. ':'')+
-      'Với nhóm chồng nhau trên bản đồ, kết quả dao động mạnh theo số của ảnh đại diện. Nhấn "Gom lại với hạt giống khác" sẽ thấy dao động khoảng 40–50%. Nếu gắn tên theo số xuất hiện nhiều nhất của từng nhóm (phải duyệt hết nhóm) thì '+pct(res.pur)+'. Làm cùng việc đó trên 10 thành phần PCA (không phải bản đồ) được '+pct(r10.acc)+'. Gần chạm 64 ô gốc ('+pct(PRE.pre.kmRepRaw)+')과 거의 같다. 라벨링 비용을 줄이는 데는 <b>사람 눈용 2축 지도보다 기계용 10축</b>이 맞다. <span class="muted">(시작값 씨앗 '+seed+'. Hạt giống mặc định 3 là kết quả ô A.8 Colab '+pct(PRE.pre.kmRep2)+'. Hạt giống mặc định 3 chọn gần với kết quả ô 8 chương A trên Colab '+Math.round(res.ms)+'ms.)</span>';}
+      'Với nhóm chồng nhau trên bản đồ, kết quả dao động mạnh theo số của ảnh đại diện. Nhấn "Gom lại với hạt giống khác" sẽ thấy dao động khoảng 40–50%. Nếu gắn tên theo số xuất hiện nhiều nhất của từng nhóm (phải duyệt hết nhóm) thì '+pct(res.pur)+'. Làm cùng việc đó trên 10 thành phần PCA (không phải bản đồ) được '+pct(r10.acc)+'. Gần chạm 64 ô gốc ('+pct(PRE.pre.kmRepRaw)+') gần như ngang nhau. Để giảm chi phí gán nhãn, <b>10 trục dành cho máy</b> phù hợp hơn bản đồ 2 trục dành cho mắt người. <span class="muted">(hạt giống khởi đầu '+seed+'. Hạt giống mặc định 3 là kết quả ô A.8 Colab '+pct(PRE.pre.kmRep2)+'. Hạt giống mặc định 3 chọn gần với kết quả ô 8 chương A trên Colab '+Math.round(res.ms)+'ms.)</span>';}
   $('bizAgain').addEventListener('click',()=>{seed++;run();draw();info();});onRedraw(draw);return {start(){if(!res){run();draw();info();}}};})();
 whenNear('m5',()=>{renderEval();MAP.draw();renderOverlap();REC.start();},600);
 whenNear('bizCv',()=>BIZ.start(),300);
@@ -2106,7 +2106,7 @@ var CODE={title:'Phỏng vấn PCA — từ trò chơi bóng đến phán quyế
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

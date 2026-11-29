@@ -466,7 +466,7 @@ pre.code .k{color:#8fb8ff} pre.code .s{color:#f2c46d} pre.code .c{color:#8b97ad}
 <meta name="dcterms.isPartOf" content="Thông báo tuyển dụng 5-0 — Đưa phán đoán vào dữ liệu">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục trang này">
   <div class="wrap">
@@ -1667,7 +1667,7 @@ comic('comicIntro',[{"bg": "office", "prop": "z = w·x + b", "cast": [{"who": "d
   function info(){const q=p(st.probe),z=-st.w*(st.probe-st.mid);
     $('sigInfo').innerHTML='Mẻ có tỉ lệ nước/chất kết dính <b>'+st.probe.toFixed(2)+'</b>: điểm z = −'+st.w.toFixed(1)+' × ('+st.probe.toFixed(2)+' − '+st.mid.toFixed(2)+') = <b>'+fx(z)+'</b> → xác suất đạt σ(z) = <b>'+q.toFixed(3)+'</b> → '+(q>=0.5?'<b>Đạt</b>':'<b>không đạt</b>')+'để phán đoán. '+
       'Mất mát trung bình (cross-entropy) trên 772 mẫu huấn luyện <b>'+loss().toFixed(3)+'</b> · độ chính xác <b>'+pct(acc())+'</b>. Nhấn vào hình để xem mẻ ở tỉ lệ nước đó.'+
-      (st.lin?'<br><span style="color:var(--amber)">점선(선형 회귀)은 물-결합재비 0.25에서 '+fx(lin.a*0.25+lin.b)+', 0.9에서 '+fx(lin.a*0.9+lin.b)+'. Không có "xác suất" nào lớn hơn 1 hoặc nhỏ hơn 0.</span>':'');}
+      (st.lin?'<br><span style="color:var(--amber)">Đường chấm (hồi quy tuyến tính) cho ra ở tỷ lệ nước–chất kết dính 0,25 '+fx(lin.a*0.25+lin.b)+', ở 0,9 '+fx(lin.a*0.9+lin.b)+'. Không có "xác suất" nào lớn hơn 1 hoặc nhỏ hơn 0.</span>':'');}
   function sync(){$('sgMid').value=st.mid;$('sgMidO').textContent=st.mid.toFixed(2);$('sgW').value=st.w;$('sgWO').textContent=st.w.toFixed(1);}
   $('sgMid').addEventListener('input',e=>{st.mid=+e.target.value;sync();draw();});
   $('sgW').addEventListener('input',e=>{st.w=+e.target.value;sync();draw();});
@@ -1945,7 +1945,7 @@ var CODE={title:'Phỏng vấn hồi quy logistic — từ sigmoid đến phán 
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>
